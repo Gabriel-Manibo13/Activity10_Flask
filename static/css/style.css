@@ -1,0 +1,36 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background-color: #ffffff;
+    text-align: center; /* This centers the logo and title */
+}
+
+header {
+    padding: 20px 0;
+}
+
+.logo {
+    width: 80px;
+    margin-bottom: 10px;
+}
+
+nav {
+    background-color: #3a0404; /* The dark gray bar */
+    padding: 15px 0;
+    width: 100%;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    padding: 0 15px;
+    font-weight: bold;
+}
+
+.container {
+    padding: 40px;
+    text-align: left; /* Keeps the welcome text aligned left like the manual */
+    max-width: 800px;
+    margin: 0 auto;
+}

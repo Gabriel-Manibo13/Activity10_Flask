@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Activity 10 Flask App</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        /* Navbar styling to match the screenshot banner look */
+        .navbar-ribbon {
+            background-color: #4a1525; /* Sleek maroon/burgundy color */
+            padding: 15px 0;
+            text-align: center;
+            width: 100%;
+        }
+        .navbar-ribbon nav {
+            display: inline-block;
+        }
+        .navbar-ribbon a {
+            color: #ffffff !important; /* Forces link text to be white */
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+            font-family: Arial, sans-serif;
+            font-size: 1.05em;
+            transition: color 0.2s ease;
+        }
+        .navbar-ribbon a:hover {
+            color: #FFA500 !important; /* Turns amber on hover */
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body style="margin: 0; padding: 0; font-family: Arial, sans-serif;">
+
+    <header style="text-align: center; padding-top: 20px; background-color: #ffffff;">
+        <img src="{{ url_for('static', filename='images/TUP.png') }}" alt="TUP Logo" style="height: 120px; width: auto; margin-bottom: 10px;">
+        <h1 style="margin: 5px 0 20px 0; color: #333; font-weight: bold;">Activity 10 Flask Web App</h1>
+        
+        <div class="navbar-ribbon">
+            <nav>
+                <a href="{{ url_for('home') }}">Home</a>
+                <a href="{{ url_for('about') }}">About</a>
+                <a href="{{ url_for('contact') }}">Contact</a>
+                {% if current_user.is_authenticated %}
+                    <a href="{{ url_for('students') }}">Students</a>
+                    <a href="{{ url_for('logout') }}" style="color: #ff6b6b !important;">Logout</a>
+                {% else %}
+                    <a href="{{ url_for('login') }}">Login</a>
+                    <a href="{{ url_for('register') }}">Register</a>
+                {% endif %}
+            </nav>
+        </div>
+    </header>
+
+    <main style="max-width: 800px; margin: 40px auto; padding: 0 20px; min-height: 400px;">
+        
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <div style="background-color: #f8d7da; border-left: 5px solid #dc3545; padding: 12px; margin-bottom: 25px; border-radius: 4px;">
+                    <ul style="color: #721c24; font-weight: bold; list-style-type: none; margin: 0; padding: 0;">
+                    {% for message in messages %}
+                        <li>⚠️ {{ message }}</li>
+                    {% endfor %}
+                    </ul>
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+        
+    </main>
+
+    <hr style="border: 0; border-top: 1px solid #ddd; margin: 40px 0 20px 0;">
+
+    <footer style="text-align: center; color: #777; font-size: 0.9em; padding: 15px 0; margin-bottom: 30px;">
+        <p>&copy; 2026 Flask Activity. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>

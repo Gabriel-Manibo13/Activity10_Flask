@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Students Dashboard</h2>
+
+{% if current_user.is_authenticated %}
+    <p>Welcome, {{ current_user.email }}</p>
+{% endif %}
+
+<p>Total Students: {{ students|length }}</p>
+
+<h3>Add a New Record:</h3>
+<form action="{{ url_for('add_student') }}" method="POST">
+    <div>
+        <label>Full Name:</label><br>
+        <input type="text" name="name" required class="input-field">
+    </div>
+    <div>
+        <label>Email Address:</label><br>
+        <input type="email" name="email" required class="input-field">
+    </div>
+    <button type="submit" class="btn btn-primary">Add Student</button>
+</form>
+
+<hr>
+<h3>Student Directory</h3>
+<ul>
+    {% for student in students %}
+        <li>
+            <strong>{{ student.full_name }}</strong> ({{ student.email }})
+            | <a href="{{ url_for('delete_student', id=student.id) }}" style="color: red;">Delete</a>
+        </li>
+    {% else %}
+        <li>No student entries found in database.</li>
+    {% endfor %}
+</ul>
+{% endblock %}
